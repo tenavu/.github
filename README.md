@@ -1,6 +1,6 @@
 # tenavu/.github
 
-Community files and brand of the
+Community files, brand and organization profile of the
 [tenavu](https://github.com/tenavu) family of open-source Mule 4 connectors.
 
 ## What is here
@@ -10,6 +10,7 @@ Community files and brand of the
 | [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SUPPORT.md`](SUPPORT.md) | Community health files | Default for every repository of the organization that has none of its own |
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE), [`.github/pull_request_template.md`](.github/pull_request_template.md) | Issue forms and pull request template | Same default |
 | [`brand/`](brand) | Logo, icons, banners and social images, built from specs | Uploaded by hand or linked; see its [README](brand/README.md) |
+| [`profile/README.md`](profile/README.md) | Organization profile, written by hand | Shown on [github.com/tenavu](https://github.com/tenavu) |
 | [`TRADEMARKS.md`](TRADEMARKS.md) | Use of the name and logos | Linked from the other files; not a GitHub default |
 
 A repository overrides a default by adding its own file. Issue forms are all or nothing: any

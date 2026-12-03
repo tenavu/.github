@@ -1,7 +1,7 @@
 # tenavu/.github: project context
 
 The organization repository of tenavu: default community health files for every repository of
-the organization, and the brand assets.
+the organization, the brand assets and the organization profile.
 
 ## Technology
 
@@ -27,6 +27,8 @@ Article: none
 ## Rules for this repository
 
 - Repository text is in English.
+- The profile lists no install snippet before the first publication, and its product table is
+  updated by hand when a status or version changes.
 - Nothing under `brand/svg` or `brand/png` is edited by hand: change the spec and rebuild.
 - Files here are inherited by every repository of the organization: write them for the whole
   family, with absolute links where a relative one would break in another repository.
