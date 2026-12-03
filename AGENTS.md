@@ -5,7 +5,7 @@ the organization, the brand assets and the organization profile.
 
 ## Technology
 
-Stack: Markdown, GitHub community health files, JavaScript (Node 22, `brand/`), SVG
+Stack: Markdown, GitHub community health files, GitHub Actions, JavaScript (Node 22, `brand/`), SVG
 Standards: none
 Delivery: A live
 Integration branch: `main`
@@ -18,7 +18,8 @@ Article: none
 
 - Build: `npm ci --prefix brand --ignore-scripts && npm run build --prefix brand` (needs Chrome)
 - Test: `ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml"].each { |f| YAML.load_file(f) }'`;
-  every relative link in a Markdown file points at a file that exists; `npm run check --prefix brand`
+  every relative link in a Markdown file points at a file that exists; `npm run check --prefix brand`; `actionlint` on `.github/workflows/`. CI (`.github/workflows/ci.yml`)
+  runs `actionlint`, the brand check and the issue form check on every pull request
 - Run locally: not applicable
 - Deliver and verify: a merge into `main` is live. Check,
   for `tenavu-log` and `tenavu-contract`,
@@ -31,6 +32,8 @@ Article: none
 ## Rules for this repository
 
 - Repository text is in English.
+- The workflows with `on: workflow_call` are called by the other tenavu repositories, pinned by
+  commit SHA: a change to an input or a job name changes every caller (and its required checks).
 - The profile lists no install snippet before the first publication, and its product table and
   the sentence under it are updated by hand when a status changes or a version is published (no
   version column: it scrolls sideways on a phone).

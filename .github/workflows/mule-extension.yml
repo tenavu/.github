@@ -1,0 +1,80 @@
+name: mule-extension
+
+# Reusable workflow: builds and tests a tenavu connector (`mule-extension` packaging) with
+# `mvn clean verify`. It needs no secret: every artifact comes from Maven Central and MuleSoft's
+# public releases repository, and the tests run on the CE runtime, so a pull request from a fork
+# gets the same run. Tests that need the EE runtime stay behind a Maven profile and do not run here.
+# The required check is named "<caller job id> / verify".
+#
+# With check-contract-files, it first checks that the caller's copies of tenavu-contract files equal
+# the commit it pins (the caller's scripts/contract-files.sh); the contract vectors themselves run in
+# the build, as the caller's tests.
+
+on:
+  workflow_call:
+    inputs:
+      check-contract-files:
+        description: Compare the caller's copies of tenavu-contract files with the pinned commit
+        type: boolean
+        default: false
+
+permissions: {}
+
+env:
+  # The hosted image's Maven is not pinned; mule-extensions-maven-plugin needs a 3.9 Maven.
+  MAVEN_VERSION: 3.9.11
+  MAVEN_SHA512: bcfe4fe305c962ace56ac7b5fc7a08b87d5abd8b7e89027ab251069faebee516b0ded8961445d6d91ec1985dfe30f8153268843c89aa392733d1a3ec956c9978
+  # Every mvn reads these (Maven 3.9 MAVEN_ARGS), the invoker's applications too: a slow or silent
+  # repository fails a request in minutes and is retried, instead of holding the job until its timeout.
+  MAVEN_ARGS: >-
+    -B -ntp
+    -Daether.connector.connectTimeout=30000
+    -Daether.connector.requestTimeout=120000
+    -Daether.connector.http.retryHandler.count=5
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the contract
+        if: inputs.check-contract-files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tenavu/tenavu-contract
+          path: .tenavu-contract
+          # The pinned commit may be any commit of the contract.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The contract copies equal the pinned commit
+        if: inputs.check-contract-files
+        run: |
+          set -euo pipefail
+          mv .tenavu-contract "$RUNNER_TEMP/tenavu-contract"
+          # A commit that only a branch or pull request of the contract holds is not accepted.
+          commit="$(tr -d '[:space:]' < src/test/resources/contract/commit)"
+          git -C "$RUNNER_TEMP/tenavu-contract" merge-base --is-ancestor "$commit" origin/main ||
+            { echo "::error::the pinned contract commit is not on tenavu-contract's main"; exit 1; }
+          scripts/contract-files.sh check "$RUNNER_TEMP/tenavu-contract"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Maven ${{ env.MAVEN_VERSION }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/maven.tar.gz"
+          curl -fsSL --retry 3 -o "$archive" \
+            "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz"
+          echo "${MAVEN_SHA512}  ${archive}" | sha512sum -c -
+          mkdir -p "$RUNNER_TEMP/maven"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/maven" --strip-components=1
+          echo "$RUNNER_TEMP/maven/bin" >>"$GITHUB_PATH"
+      - name: Build and test
+        run: mvn clean verify
