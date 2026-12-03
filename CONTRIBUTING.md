@@ -1,8 +1,8 @@
 # Contributing to tenavu
 
 Thank you for helping. This guide applies to every repository of the
-[tenavu](https://github.com/tenavu) family; a repository's own `README.md` and `AGENTS.md`
-add its build and test commands.
+[tenavu](https://github.com/tenavu) family; a repository's own `README.md` (and `AGENTS.md`,
+where there is one) adds its build and test commands.
 
 By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.github/blob/main/CODE_OF_CONDUCT.md).
 
@@ -21,9 +21,9 @@ By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.git
 1. Fork, and branch from `main`.
 2. One change per pull request, with tests for the behaviour it changes.
 3. Update the documentation in the same pull request.
-4. Give the pull request a [Conventional Commits](https://www.conventionalcommits.org/) title,
-   such as `fix: keep the correlation id on error events`. It becomes the commit and drives
-   the version.
+4. Give the pull request and its commits [Conventional Commits](https://www.conventionalcommits.org/)
+   titles, such as `fix: keep the correlation id on error events`. They will drive version
+   numbers once releases are automated.
 5. Sign off every commit (below).
 
 Write code, documentation, commits and messages in English. Never put real secrets, real
@@ -31,10 +31,11 @@ personal data or an employer's code or data in a commit, a test or an issue.
 
 ## Sign-off (Developer Certificate of Origin)
 
-There is no contributor licence agreement. Instead, each commit carries a `Signed-off-by`
-line, which states that you agree to the
+There is no contributor license agreement. Instead, each commit of a contribution from outside
+the maintainers carries a `Signed-off-by` line, which states that you agree to the
 [Developer Certificate of Origin 1.1](https://developercertificate.org/): you wrote the
-change, or otherwise have the right to submit it under the repository's licence.
+change, or otherwise have the right to submit it under the repository's license. A reviewer checks it; there is no
+automated check yet.
 
 ```bash
 git commit -s
@@ -43,10 +44,10 @@ git commit -s
 Use a name you are known by and an email you can be reached at. If you contribute as part of
 your job, check that your employer allows it.
 
-## Licence
+## License
 
-Contributions are licensed under the licence of the repository you contribute to
-(Apache-2.0), as section 5 of that licence says. The licence does not cover the tenavu name
+Contributions are licensed under the license of the repository you contribute to
+(Apache-2.0), as section 5 of that license says. The license does not cover the tenavu name
 and logos: see [TRADEMARKS.md](https://github.com/tenavu/.github/blob/main/TRADEMARKS.md).
 
 ---

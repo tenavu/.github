@@ -1,7 +1,7 @@
 # tenavu/.github: project context
 
 The organization repository of tenavu: default community health files for every repository of
-the organization, the brand assets and the organization profile.
+the organization.
 
 ## Technology
 
@@ -21,8 +21,8 @@ Article: none
   every relative link in a Markdown file points at a file that exists
 - Run locally: not applicable
 - Deliver and verify: a merge into `main` is live. Check with
-  `gh api repos/tenavu/tenavu-log/community/profile` that the inherited files appear, and open
-  the changed page on GitHub
+  `gh api repos/tenavu/<repo>/community/profile` for `tenavu-log` and `tenavu-contract`, and open
+  each one's "New issue" page and the changed file on GitHub
 
 ## Rules for this repository
 
