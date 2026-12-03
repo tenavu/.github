@@ -1,0 +1,33 @@
+# tenavu/.github: project context
+
+The organization repository of tenavu: default community health files for every repository of
+the organization, the brand assets and the organization profile.
+
+## Technology
+
+Stack: Markdown, GitHub community health files
+Standards: none
+Delivery: A live
+Integration branch: `main`
+Data: none
+Spec: none: every change takes the small path
+Tracker: Linear brunosouzas, team SW, label mulesoft
+Approver: brunosouzas
+Docs: README.md, AGENTS.md; external: brain vault 10-personal/projects/mulesoft/tenavu/
+Article: none
+
+- Build: not applicable
+- Test: `ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml"].each { |f| YAML.load_file(f) }'`;
+  every relative link in a Markdown file points at a file that exists
+- Run locally: not applicable
+- Deliver and verify: a merge into `main` is live. Check with
+  `gh api repos/tenavu/tenavu-log/community/profile` that the inherited files appear, and open
+  the changed page on GitHub
+
+## Rules for this repository
+
+- Repository text is in English.
+- Files here are inherited by every repository of the organization: write them for the whole
+  family, with absolute links where a relative one would break in another repository.
+- Every public page keeps the notice that tenavu is not affiliated with or endorsed by
+  Salesforce or MuleSoft.

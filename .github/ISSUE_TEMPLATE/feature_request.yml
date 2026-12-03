@@ -1,0 +1,26 @@
+name: Feature request
+description: A new capability or a change of behaviour
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public: leave out anything that belongs to your employer or a customer.
+        Shared behaviour (log fields, data policy, errors, audit) is changed in
+        [tenavu-contract](https://github.com/tenavu/tenavu-contract/issues) first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today?
