@@ -41,10 +41,16 @@ npm run check --prefix brand
 ```
 
 `check` fails when a committed SVG is not what its spec draws; when a PNG is missing, has the
-wrong size or was not rendered from the current SVG (hashes in `png-sources.json`); or when a file
+wrong size, was changed after the build or was not rendered from the current SVG (hashes in
+`png-sources.json`); or when a file
 in `svg/`, `png/` or `specs/` is not listed in `build.mjs`. SVGs are reproducible byte for byte;
 PNG pixels depend on the browser version, so look at them after changing a spec.
 
 A new repository gets its social preview from a new `specs/social-<repository>.json` and its
 name in `SOCIAL` in `build.mjs`. Upgrading signwright is a change of its own: bump the exact version in
 `package.json`, rebuild, and look at every render.
+
+---
+
+tenavu is not affiliated with or endorsed by Salesforce or MuleSoft. Mule and MuleSoft are
+trademarks of Salesforce, Inc.

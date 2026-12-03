@@ -1,10 +1,34 @@
 {
-  "avatar-500": "5b878acee2fbaf7bc6c8358fe4846750234520788039b52a46d9ff933bbd0f7b",
-  "app-icon-512": "5b878acee2fbaf7bc6c8358fe4846750234520788039b52a46d9ff933bbd0f7b",
-  "favicon-32": "1701e2aae37fa2d76c4926313f6e550960a248decc42b0418b15026907680067",
-  "apple-touch-icon-180": "5b878acee2fbaf7bc6c8358fe4846750234520788039b52a46d9ff933bbd0f7b",
-  "og-1200x630": "bde94caa50e3f20fc6cc874ee643b7bc9ff5bea31c361f3724769ad548305ede",
-  "social-github-1280x640": "4677f9e84d4bdafc3d6b29a3e48bce1f9d7d10d9c39c595729c2a8e4e26459aa",
-  "social-tenavu-contract-1280x640": "0496d3c466a8c28d7fac9e6c1bfc70b4d6e03d5bf60a127e67c333faed742991",
-  "social-tenavu-log-1280x640": "da270f8a8fbb215579465370a319ec930b66fc2deb1aefd09fab0a2ce0ffc536"
+  "avatar-500": {
+    "svg": "5b878acee2fbaf7bc6c8358fe4846750234520788039b52a46d9ff933bbd0f7b",
+    "png": "ab4aa3ddf8cc266ab9a4e2bea578cd00f21246a1cc78cef6dd9f3bce5a475e6f"
+  },
+  "app-icon-512": {
+    "svg": "5b878acee2fbaf7bc6c8358fe4846750234520788039b52a46d9ff933bbd0f7b",
+    "png": "20dfafc9e7b472143c46aaefec96536d784d2496381a9a3d2ac27b1bb0188f1a"
+  },
+  "favicon-32": {
+    "svg": "1701e2aae37fa2d76c4926313f6e550960a248decc42b0418b15026907680067",
+    "png": "f7a14268b1190ff98fc40d720339ac832dbfdd7aca640684c6c789e7a52b7790"
+  },
+  "apple-touch-icon-180": {
+    "svg": "5b878acee2fbaf7bc6c8358fe4846750234520788039b52a46d9ff933bbd0f7b",
+    "png": "32215e03ccd153417ab9b3430571aba7bb0450bafd2f7ab590067dd5eeda3bb8"
+  },
+  "og-1200x630": {
+    "svg": "bde94caa50e3f20fc6cc874ee643b7bc9ff5bea31c361f3724769ad548305ede",
+    "png": "a5c936cd9cf54d29862f5910478a9685f456f8e212554d54f47c75e13b443cea"
+  },
+  "social-github-1280x640": {
+    "svg": "4677f9e84d4bdafc3d6b29a3e48bce1f9d7d10d9c39c595729c2a8e4e26459aa",
+    "png": "c16c29250d0175ae28bce8460ead75c501840a61c73a122dbe261d8c3a9b4638"
+  },
+  "social-tenavu-contract-1280x640": {
+    "svg": "0496d3c466a8c28d7fac9e6c1bfc70b4d6e03d5bf60a127e67c333faed742991",
+    "png": "622ff581f6c2c457eb2b555c3a7a9b7b6b2986b6c868fcecf6db894b847b83b1"
+  },
+  "social-tenavu-log-1280x640": {
+    "svg": "da270f8a8fbb215579465370a319ec930b66fc2deb1aefd09fab0a2ce0ffc536",
+    "png": "1e28f7795a12729d4a2ebd86a07f910b27788c45903927019036fff4c8355788"
+  }
 }
