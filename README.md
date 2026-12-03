@@ -1,6 +1,6 @@
 # tenavu/.github
 
-Community files, brand and organization profile of the
+Community files, brand, organization profile and shared CI of the
 [tenavu](https://github.com/tenavu) family of open-source Mule 4 connectors.
 
 ## What is here
@@ -11,11 +11,37 @@ Community files, brand and organization profile of the
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE), [`.github/pull_request_template.md`](.github/pull_request_template.md) | Issue forms and pull request template | Same default |
 | [`brand/`](brand) | Logo, icons, banners and social images, built from specs | Uploaded by hand or linked; see its [README](brand/README.md) |
 | [`profile/README.md`](profile/README.md) | Organization profile, written by hand | Shown on [github.com/tenavu](https://github.com/tenavu) |
+| [`.github/workflows/`](.github/workflows) | Reusable CI workflows, and this repository's own `ci.yml` | Called by each repository; see [Reusable workflows](#reusable-workflows) |
 | [`TRADEMARKS.md`](TRADEMARKS.md) | Use of the name and logos | Linked from `CONTRIBUTING.md`, `NOTICE` and the profile; not a GitHub default |
 
 A repository overrides a default by adding its own file. Issue forms are all or nothing: any
 file in a repository's own `.github/ISSUE_TEMPLATE/` replaces every default one. `LICENSE` is
 never inherited: each repository carries its own.
+
+## Reusable workflows
+
+None takes a secret, by decision: a public repository holds no MuleSoft EE credential, tests run
+on the CE runtime, and a pull request from a fork runs the same checks (after a maintainer approves
+a first-time contributor's run). Call them from a job
+under `on: pull_request` and `push` to `main`, pinned by the full commit SHA, with
+`permissions: { contents: read }` on the job.
+
+| Workflow | What it runs | Check name |
+|---|---|---|
+| [`mule-extension.yml`](.github/workflows/mule-extension.yml) | `mvn clean verify` on Java 17; with `check-contract-files: true`, first compares the `tenavu-contract` copies with the commit in `src/test/resources/contract/commit`, using the caller's `scripts/contract-files.sh`; that commit must be on the contract's `main` | `<job> / verify` |
+| [`openspec.yml`](.github/workflows/openspec.yml) | `openspec validate --all --strict` | `<job> / validate` |
+| [`actionlint.yml`](.github/workflows/actionlint.yml) | `actionlint` on the caller's workflows | `<job> / lint` |
+
+```yaml
+jobs:
+  build:
+    uses: tenavu/.github/.github/workflows/mule-extension.yml@<commit SHA> # main, <date>
+    permissions:
+      contents: read
+```
+
+A required check is named after the caller's job and the job above (`build / verify`); renaming
+either changes the repository's ruleset too.
 
 ## License
 

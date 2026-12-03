@@ -27,6 +27,10 @@ By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.git
    numbers once releases are automated.
 5. Sign off every commit (below).
 
+CI runs on every pull request, with no secret. On your first contribution a maintainer has to
+approve the run. A change under `.github/workflows/` can change what a check does, so a maintainer
+reviews it line by line.
+
 Write code, documentation, commits and messages in English. Never put real secrets, real
 personal data or an employer's code or data in a commit, a test or an issue.
 
