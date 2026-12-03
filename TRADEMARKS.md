@@ -5,7 +5,8 @@ license grants **no right to use the names or marks** of the project. This page 
 may do with them.
 
 **The marks:** the name *tenavu*, every project name that starts with it (such as
-`tenavu-contract` or `tenavu-log`), the tenavu logo and the product signs, in whatever file or format.
+`tenavu-contract` or `tenavu-log`), the tenavu logo and the product signs, including the images and
+specs under [`brand/`](https://github.com/tenavu/.github/tree/main/brand) (not its build code).
 
 ## You may, without asking
 

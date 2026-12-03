@@ -1,0 +1,44 @@
+{
+  "id": "social-tenavu-log",
+  "title": "tenavu-log",
+  "description": "tenavu-log: Structured logging connector for Mule 4.",
+  "format": "social",
+  "background": "neutral",
+  "rings": {
+    "cx": 254,
+    "cy": 320,
+    "radius": 179
+  },
+  "pieces": [
+    {
+      "piece": "symbol",
+      "x": 110,
+      "y": 176,
+      "scale": 9,
+      "brand": "tenavu",
+      "surface": "light",
+      "sign": "log"
+    },
+    {
+      "piece": "headline",
+      "x": 446,
+      "y": 284,
+      "lines": [
+        "tenavu-log"
+      ],
+      "size": 112,
+      "surface": "light"
+    },
+    {
+      "piece": "headline",
+      "x": 446,
+      "y": 366,
+      "lines": [
+        "Structured logging connector",
+        "for Mule 4"
+      ],
+      "size": 48,
+      "surface": "light"
+    }
+  ]
+}

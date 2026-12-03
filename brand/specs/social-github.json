@@ -1,0 +1,43 @@
+{
+  "id": "social-github",
+  "title": "tenavu",
+  "description": "tenavu: open-source building blocks for Mule 4.",
+  "format": "social",
+  "background": "neutral",
+  "rings": {
+    "cx": 294,
+    "cy": 320,
+    "radius": 179
+  },
+  "pieces": [
+    {
+      "piece": "symbol",
+      "x": 150,
+      "y": 176,
+      "scale": 9,
+      "brand": "tenavu",
+      "surface": "light"
+    },
+    {
+      "piece": "headline",
+      "x": 486,
+      "y": 290,
+      "lines": [
+        "tenavu"
+      ],
+      "size": 128,
+      "surface": "light"
+    },
+    {
+      "piece": "headline",
+      "x": 486,
+      "y": 372,
+      "lines": [
+        "Open-source building blocks",
+        "for Mule 4"
+      ],
+      "size": 48,
+      "surface": "light"
+    }
+  ]
+}
