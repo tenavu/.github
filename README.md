@@ -1,6 +1,6 @@
 # tenavu/.github
 
-Community files of the
+Community files and brand of the
 [tenavu](https://github.com/tenavu) family of open-source Mule 4 connectors.
 
 ## What is here
@@ -18,7 +18,7 @@ never inherited: each repository carries its own.
 
 ## License
 
-[Apache-2.0](LICENSE), except the tenavu name and logos: see
+[Apache-2.0](LICENSE), except the tenavu name, logos and the files in `brand/`: see
 [TRADEMARKS.md](TRADEMARKS.md) and [NOTICE](NOTICE).
 
 ---

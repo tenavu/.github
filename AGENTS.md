@@ -1,7 +1,7 @@
 # tenavu/.github: project context
 
 The organization repository of tenavu: default community health files for every repository of
-the organization.
+the organization, and the brand assets.
 
 ## Technology
 
