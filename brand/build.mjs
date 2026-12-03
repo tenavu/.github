@@ -15,7 +15,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const cover = join(root, "node_modules/@brunosouzas/signwright/dist/scripts/cover.js");
 
 // One social preview per repository: add its name here and specs/social-<name>.json.
-const SOCIAL = ["github", "tenavu-contract", "tenavu-log"];
+const SOCIAL = ["github", "tenavu-contract", "tenavu-logger"];
 // Each name is specs/<name>.json and svg/<name>.svg.
 const SVGS = [
   "avatar", "favicon", "connector-icon-log", "og", "banner-light", "banner-dark",

@@ -12,12 +12,12 @@ The marks in `svg/`, `png/` and `specs/` are **not** under Apache-2.0 (the build
 |---|---|---|
 | [`png/avatar-500.png`](png/avatar-500.png) | 500x500 | GitHub organization avatar |
 | [`png/app-icon-512.png`](png/app-icon-512.png) | 512x512 | Logo of the release GitHub App (no product sign: GitHub crops it to a circle) |
-| [`svg/connector-icon-log.svg`](svg/connector-icon-log.svg) | vector | `icon/icon.svg` of `tenavu-log`, shown in Anypoint Studio and Exchange |
+| [`svg/connector-icon-log.svg`](svg/connector-icon-log.svg) | vector | `icon/icon.svg` of `tenavu-logger`, shown in Anypoint Studio and Exchange |
 | [`svg/favicon.svg`](svg/favicon.svg), [`png/favicon-32.png`](png/favicon-32.png) | 32x32 | Favicon of the future tenavu.com site |
 | [`png/apple-touch-icon-180.png`](png/apple-touch-icon-180.png) | 180x180 | Touch icon of that site |
 | [`png/social-github-1280x640.png`](png/social-github-1280x640.png) | 1280x640 | Social preview of `tenavu/.github` |
 | [`png/social-tenavu-contract-1280x640.png`](png/social-tenavu-contract-1280x640.png) | 1280x640 | Social preview of `tenavu/tenavu-contract` |
-| [`png/social-tenavu-log-1280x640.png`](png/social-tenavu-log-1280x640.png) | 1280x640 | Social preview of `tenavu/tenavu-log` |
+| [`png/social-tenavu-logger-1280x640.png`](png/social-tenavu-logger-1280x640.png) | 1280x640 | Social preview of `tenavu/tenavu-logger` |
 | [`png/og-1200x630.png`](png/og-1200x630.png) | 1200x630 | `og:image` of that site |
 | [`svg/banner-light.svg`](svg/banner-light.svg), [`svg/banner-dark.svg`](svg/banner-dark.svg) | 1200x420 | Organization profile ([`profile/README.md`](../profile/README.md)), one per colour scheme |
 

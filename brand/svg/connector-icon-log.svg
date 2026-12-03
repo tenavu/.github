@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" role="img" aria-labelledby="tenavu-log-title tenavu-log-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
-  <title id="tenavu-log-title">tenavu-log</title>
-  <desc id="tenavu-log-desc">tenavu-log icon: a t with a moon and two lines of a log.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" role="img" aria-labelledby="tenavu-logger-title tenavu-logger-desc" font-family="'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title id="tenavu-logger-title">tenavu-logger</title>
+  <desc id="tenavu-logger-desc">tenavu-logger icon: a t with a moon and two lines of a log.</desc>
   <rect width="500" height="500" fill="#F6F3EC"/>
   <g transform="scale(13.157894736842104)">
     <g transform="translate(3 3) scale(1)" stroke="none">

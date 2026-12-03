@@ -11,7 +11,7 @@ contract. Apache-2.0.
 | Product | What it does | Status |
 |---|---|---|
 | [contract](https://github.com/tenavu/tenavu-contract) | [The shared shapes](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md) | 1.0 draft |
-| [log](https://github.com/tenavu/tenavu-log#readme) | Structured, masked logs | building |
+| [logger](https://github.com/tenavu/tenavu-logger#readme) | Structured, masked logs | building |
 | errors | Consistent error bodies | planned |
 | audit | Who did what, to what | planned |
 
@@ -22,7 +22,7 @@ Each name is `tenavu-<product>`. No version is published yet.
 ```mermaid
 flowchart TD
   C["tenavu-contract<br/>log event, data policy,<br/>error body, audit event"]
-  C --> L["tenavu-log"]
+  C --> L["tenavu-logger"]
   C --> E["tenavu-errors<br/>(planned)"]
   C --> A["tenavu-audit<br/>(planned)"]
 ```

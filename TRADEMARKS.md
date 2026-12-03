@@ -5,13 +5,13 @@ license grants **no right to use the names or marks** of the project. This page 
 may do with them.
 
 **The marks:** the name *tenavu*, every project name that starts with it (such as
-`tenavu-contract` or `tenavu-log`), the tenavu logo and the product signs, including the images and
+`tenavu-contract` or `tenavu-logger`), the tenavu logo and the product signs, including the images and
 specs under [`brand/`](https://github.com/tenavu/.github/tree/main/brand) (not its build code).
 
 ## You may, without asking
 
 - Say truthfully that something uses, works with, or was built from a tenavu project, for
-  example "works with tenavu-log" or "a fork of tenavu-log".
+  example "works with tenavu-logger" or "a fork of tenavu-logger".
 - Use, and republish **unmodified apart from the Maven coordinates**, the released connectors
   under their own names, including into your organization's private repository or Anypoint
   Exchange, where the group ID may have to be yours.
