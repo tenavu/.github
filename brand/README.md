@@ -19,7 +19,7 @@ The files are **not** under Apache-2.0: see [TRADEMARKS.md](../TRADEMARKS.md).
 | [`png/social-tenavu-contract-1280x640.png`](png/social-tenavu-contract-1280x640.png) | 1280x640 | Social preview of `tenavu/tenavu-contract` |
 | [`png/social-tenavu-log-1280x640.png`](png/social-tenavu-log-1280x640.png) | 1280x640 | Social preview of `tenavu/tenavu-log` |
 | [`png/og-1200x630.png`](png/og-1200x630.png) | 1200x630 | `og:image` of the site |
-| [`svg/banner-light.svg`](svg/banner-light.svg), [`svg/banner-dark.svg`](svg/banner-dark.svg) | 1200x420 | README banner, one per colour scheme |
+| [`svg/banner-light.svg`](svg/banner-light.svg), [`svg/banner-dark.svg`](svg/banner-dark.svg) | 1200x420 | Organization profile ([`profile/README.md`](../profile/README.md)), one per colour scheme |
 
 `svg/` also holds the vector source of each PNG.
 

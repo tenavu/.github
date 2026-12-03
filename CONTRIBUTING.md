@@ -20,7 +20,8 @@ By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.git
 
 1. Fork, and branch from `main`.
 2. One change per pull request, with tests for the behaviour it changes.
-3. Update the documentation in the same pull request.
+3. Update the documentation in the same pull request, and say which in the template's
+   "S3 Docs" block: one line per document, or `n/a` with the reason.
 4. Give the pull request and its commits [Conventional Commits](https://www.conventionalcommits.org/)
    titles, such as `fix: keep the correlation id on error events`. They will drive version
    numbers once releases are automated.
@@ -33,9 +34,9 @@ personal data or an employer's code or data in a commit, a test or an issue.
 
 There is no contributor license agreement. Instead, each commit of a contribution from outside
 the maintainers carries a `Signed-off-by` line, which states that you agree to the
-[Developer Certificate of Origin 1.1](https://developercertificate.org/): you wrote the
-change, or otherwise have the right to submit it under the repository's license. A reviewer checks it; there is no
-automated check yet.
+[Developer Certificate of Origin 1.1](https://developercertificate.org/): you wrote the change,
+or otherwise have the right to submit it under the repository's license. A reviewer checks it;
+there is no automated check yet.
 
 ```bash
 git commit -s

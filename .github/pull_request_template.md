@@ -17,5 +17,5 @@ S3 Docs:
 ## Checklist
 
 - [ ] The title is a [Conventional Commit](https://www.conventionalcommits.org/)
-- [ ] Every commit is signed off (`git commit -s`) if you are not a maintainer, see CONTRIBUTING
+- [ ] Every commit is signed off (`git commit -s`) if you are not a maintainer, see [CONTRIBUTING](https://github.com/tenavu/.github/blob/main/CONTRIBUTING.md)
 - [ ] No secrets, real personal data or employer material

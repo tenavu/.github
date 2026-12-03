@@ -4,8 +4,8 @@ The tenavu code is open source under the [Apache License 2.0](LICENSE). Section 
 license grants **no right to use the names or marks** of the project. This page says what you
 may do with them.
 
-**The marks:** the name *tenavu*, the connector names (`tenavu-log`, `tenavu-errors`,
-`tenavu-audit`), the tenavu logo and the product signs, in whatever file or format, including the files under
+**The marks:** the name *tenavu*, every project name that starts with it (such as
+`tenavu-contract` or `tenavu-log`), the tenavu logo and the product signs, including the files under
 [`brand/`](https://github.com/tenavu/.github/tree/main/brand).
 
 ## You may, without asking

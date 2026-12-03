@@ -21,7 +21,7 @@ Each name is `tenavu-<product>`. No version is published yet.
 
 ```mermaid
 flowchart TD
-  C["tenavu-contract<br/>fields, data policy, errors, audit"]
+  C["tenavu-contract<br/>log event, data policy,<br/>error body, audit event"]
   C --> L["tenavu-log"]
   C --> E["tenavu-errors<br/>(planned)"]
   C --> A["tenavu-audit<br/>(planned)"]
