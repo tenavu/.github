@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not behave as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. **Never** report a vulnerability here (follow the [security policy](https://github.com/tenavu/.github/blob/main/SECURITY.md)), and
+        remove secrets, personal data, host names and employer or customer material.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest configuration or input that shows it, with made-up data.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "Connector or contract version or commit; for a connector, Mule runtime and Java"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      render: text
