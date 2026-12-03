@@ -26,6 +26,7 @@ jobs:
         env:
           OPENSPEC_VERSION: 1.14.1
           OPENSPEC_TELEMETRY: "0"
+        # Only the CLI is pinned: it publishes no lockfile, and the job holds no secret.
         run: |
           set -euo pipefail
           npm install --global --ignore-scripts --no-audit --no-fund "@fission-ai/openspec@${OPENSPEC_VERSION}"

@@ -20,7 +20,9 @@ never inherited: each repository carries its own.
 
 ## Reusable workflows
 
-None takes a secret, so a pull request from a fork runs the same checks. Call them from a job
+None takes a secret, by decision: a public repository holds no MuleSoft EE credential, tests run
+on the CE runtime, and a pull request from a fork runs the same checks (after a maintainer approves
+a first-time contributor's run). Call them from a job
 under `on: pull_request` and `push` to `main`, pinned by the full commit SHA, with
 `permissions: { contents: read }` on the job.
 

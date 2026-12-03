@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           archive="$RUNNER_TEMP/maven.tar.gz"
-          curl -fsSL --retry 3 -o "$archive" \
+          curl -fsSL --retry 3 --connect-timeout 30 --max-time 300 -o "$archive" \
             "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz"
           echo "${MAVEN_SHA512}  ${archive}" | sha512sum -c -
           mkdir -p "$RUNNER_TEMP/maven"
