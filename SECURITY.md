@@ -6,12 +6,11 @@ This policy covers every repository of the [tenavu](https://github.com/tenavu) f
 
 **Do not open a public issue, pull request or discussion for a vulnerability.**
 
-Report it privately, in this order of preference:
+Report it privately, in one of these ways:
 
-1. The **Report a vulnerability** button on the **Security** tab of the affected repository
-   (GitHub private vulnerability reporting).
-2. If the button is not there or you cannot use it, email <hello@tenavu.com> with
-   `SECURITY` in the subject.
+- If the **Security** tab of the affected repository shows a **Report a vulnerability** button
+  (GitHub private vulnerability reporting), use it.
+- Otherwise, or if you cannot use it, email <hello@tenavu.com> with `SECURITY` in the subject.
 
 Say which repository and version or commit is affected, what an attacker can do, and the
 smallest steps that reproduce it. Use made-up data: never send real secrets, card numbers

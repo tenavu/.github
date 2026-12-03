@@ -21,8 +21,10 @@ Article: none
   every relative link in a Markdown file points at a file that exists; `npm run check --prefix brand`
 - Run locally: not applicable
 - Deliver and verify: a merge into `main` is live. Check with
-  `gh api repos/tenavu/<repo>/community/profile` for `tenavu-log` and `tenavu-contract`, and open
-  each one's "New issue" page and the changed file on GitHub
+  for `tenavu-log` and `tenavu-contract`,
+  `gh api repos/tenavu/<repo>/community/profile` (contributing, code of conduct, templates) and
+  `gh api graphql -f query='{repository(owner:"tenavu",name:"<repo>"){isSecurityPolicyEnabled securityPolicyUrl}}'`,
+  then open each one's "New issue" page (support and security links) and the changed file on GitHub
 
 ## Rules for this repository
 

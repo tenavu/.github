@@ -24,7 +24,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: "Connector version or commit, Mule runtime, Java"
+      placeholder: "Connector or contract version or commit; for a connector, Mule runtime and Java"
     validations:
       required: true
   - type: textarea
