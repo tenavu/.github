@@ -2,7 +2,8 @@ tenavu
 Copyright 2026 Bruno Souza
 
 Licensed under the Apache License, Version 2.0, except for the tenavu name,
-logos and the files under brand/, which are covered by TRADEMARKS.md.
+logos and the images and specs under brand/svg, brand/png and brand/specs,
+which are covered by TRADEMARKS.md.
 
 tenavu is not affiliated with or endorsed by Salesforce or MuleSoft. Mule and
 MuleSoft are trademarks of Salesforce, Inc.
