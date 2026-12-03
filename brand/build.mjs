@@ -1,9 +1,11 @@
 // Builds the tenavu brand files from the specs in specs/, with the pinned @brunosouzas/signwright.
 //   node build.mjs          writes svg/ and png/
-//   node build.mjs --check  fails when a committed SVG differs from what the specs draw
+//   node build.mjs --check  fails when a committed SVG differs from its spec, or a PNG was not rendered from it
 // PNGs need Google Chrome or Chromium (set CHROME to its executable if it is elsewhere). The SVGs are
-// byte-for-byte reproducible; PNG bytes depend on the browser version, so --check covers their size only.
+// byte-for-byte reproducible; PNG bytes depend on the browser version, so --check compares their size and
+// the hash of the SVG each one was rendered from (png-sources.json), not their pixels.
 import { execFileSync, spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -12,10 +14,12 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const cover = join(root, "node_modules/@brunosouzas/signwright/dist/scripts/cover.js");
 
-// [spec, svg file]
+// One social preview per repository: add its name here and specs/social-<name>.json.
+const SOCIAL = ["github", "tenavu-contract", "tenavu-log"];
+// Each name is specs/<name>.json and svg/<name>.svg.
 const SVGS = [
   "avatar", "favicon", "connector-icon-log", "og", "banner-light", "banner-dark",
-  "social-github", "social-tenavu-contract", "social-tenavu-log",
+  ...SOCIAL.map((name) => `social-${name}`),
 ];
 // [svg, png file, width, height]
 const PNGS = [
@@ -26,10 +30,10 @@ const PNGS = [
   // Apple touch icons are masked by the system: the square tile, with no transparent corner.
   ["avatar", "apple-touch-icon-180", 180, 180],
   ["og", "og-1200x630", 1200, 630],
-  ["social-github", "social-github-1280x640", 1280, 640],
-  ["social-tenavu-contract", "social-tenavu-contract-1280x640", 1280, 640],
-  ["social-tenavu-log", "social-tenavu-log-1280x640", 1280, 640],
+  ...SOCIAL.map((name) => [`social-${name}`, `social-${name}-1280x640`, 1280, 640]),
 ];
+const SOURCES = join(root, "png-sources.json");
+const hash = (svg) => createHash("sha256").update(readFileSync(join(root, "svg", `${svg}.svg`))).digest("hex");
 
 const draw = (name, out) =>
   execFileSync(process.execPath, [cover, join(root, "specs", `${name}.json`), "--out", out], { stdio: ["ignore", "ignore", "inherit"] });
@@ -48,25 +52,24 @@ if (process.argv.includes("--check")) {
     const committed = join(root, "svg", `${name}.svg`);
     if (!existsSync(committed) || !readFileSync(committed).equals(readFileSync(out))) problems.push(`svg/${name}.svg differs from its spec`);
   }
-  for (const [, png, width, height] of PNGS) {
+  const sources = existsSync(SOURCES) ? JSON.parse(readFileSync(SOURCES, "utf8")) : {};
+  for (const [svg, png, width, height] of PNGS) {
     const file = join(root, "png", `${png}.png`);
     if (!existsSync(file) || pngSize(file).join("x") !== `${width}x${height}`) problems.push(`png/${png}.png is missing or not ${width}x${height}`);
+    else if (!existsSync(join(root, "svg", `${svg}.svg`)) || sources[png] !== hash(svg)) problems.push(`png/${png}.png was not rendered from the current svg/${svg}.svg`);
   }
   const known = new Set([...SVGS.map((n) => `${n}.svg`), ...PNGS.map(([, n]) => `${n}.png`), ...SVGS.map((n) => `${n}.json`)]);
-  for (const dir of ["svg", "png", "specs"]) for (const f of readdirSync(join(root, dir))) if (!known.has(f)) problems.push(`${dir}/${f} is not built by build.mjs`);
+  for (const dir of ["svg", "png", "specs"]) for (const f of readdirSync(join(root, dir))) if (!f.startsWith(".") && !known.has(f)) problems.push(`${dir}/${f} is not built by build.mjs`);
   rmSync(tmp, { recursive: true, force: true });
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exit(1);
   }
-  console.log(`ok: ${SVGS.length} SVG files match their specs, ${PNGS.length} PNG files have their size`);
+  console.log(`ok: ${SVGS.length} SVG files match their specs, ${PNGS.length} PNG files were rendered from them`);
   process.exit(0);
 }
 
-mkdirSync(join(root, "svg"), { recursive: true });
-mkdirSync(join(root, "png"), { recursive: true });
-for (const name of SVGS) draw(name, join(root, "svg", `${name}.svg`));
-
+// The browser is found before anything is written, so a machine without one changes nothing.
 const browser = [
   process.env.CHROME,
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -75,6 +78,10 @@ const browser = [
   "/usr/bin/chromium",
 ].find((p) => p && existsSync(p));
 if (!browser) throw new Error("no Chrome or Chromium found: set CHROME to its executable");
+
+mkdirSync(join(root, "svg"), { recursive: true });
+mkdirSync(join(root, "png"), { recursive: true });
+for (const name of SVGS) draw(name, join(root, "svg", `${name}.svg`));
 
 // Headless Chrome through its DevTools protocol, so a 32 px image renders at exactly 32 px.
 const profile = mkdtempSync(join(tmpdir(), "brand-chrome-"));
@@ -101,11 +108,16 @@ const send = (method, params = {}, sessionId) =>
     pending.set(++id, { resolve, reject });
     chrome.stdio[3].write(`${JSON.stringify({ id, method, params, sessionId })}\0`);
   });
-const timer = setTimeout(() => {
+const abort = (reason) => {
   chrome.kill("SIGKILL");
-  console.error("the browser took over 60 s");
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  console.error(reason);
   process.exit(1);
-}, 60_000);
+};
+chrome.on("error", (error) => abort(`cannot start the browser: ${error.message}`));
+const timer = setTimeout(() => abort("the browser took over 60 s"), 60_000);
+// Written only when every image rendered, so a failure never leaves new and old PNGs mixed.
+const rendered = [];
 
 try {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
@@ -128,12 +140,17 @@ try {
     const result = await send("Runtime.evaluate", { expression, awaitPromise: true }, sessionId);
     if (result.exceptionDetails) throw new Error(`cannot show ${svg}.svg`);
     const shot = await send("Page.captureScreenshot", { format: "png" }, sessionId);
-    writeFileSync(join(root, "png", `${png}.png`), Buffer.from(shot.data, "base64"));
+    rendered.push([svg, png, Buffer.from(shot.data, "base64")]);
+  }
+  for (const [, png, bytes] of rendered) {
+    writeFileSync(join(root, "png", `${png}.png`), bytes);
     console.log(`wrote png/${png}.png`);
   }
+  writeFileSync(SOURCES, `${JSON.stringify(Object.fromEntries(rendered.map(([svg, png]) => [png, hash(svg)])), null, 2)}\n`);
 } finally {
   clearTimeout(timer);
   chrome.kill();
+  setTimeout(() => chrome.kill("SIGKILL"), 5_000).unref();
   await new Promise((r) => (chrome.exitCode === null && chrome.signalCode === null ? chrome.once("exit", r) : r()));
   rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
 }

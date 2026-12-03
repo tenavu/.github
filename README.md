@@ -20,7 +20,7 @@ never inherited: each repository carries its own.
 
 ## License
 
-[Apache-2.0](LICENSE), except the tenavu name, logos and the files in `brand/` (see
+[Apache-2.0](LICENSE), except the tenavu name, logos and the images and specs in `brand/` (see
 [TRADEMARKS.md](TRADEMARKS.md)) and `CODE_OF_CONDUCT.md`, which is CC BY 4.0 (see [NOTICE](NOTICE)).
 
 ---
