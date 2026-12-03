@@ -1,0 +1,43 @@
+{
+  "id": "og",
+  "title": "tenavu",
+  "description": "tenavu: open-source building blocks for Mule 4.",
+  "format": "og",
+  "background": "neutral",
+  "rings": {
+    "cx": 254,
+    "cy": 315,
+    "radius": 179
+  },
+  "pieces": [
+    {
+      "piece": "symbol",
+      "x": 110,
+      "y": 171,
+      "scale": 9,
+      "brand": "tenavu",
+      "surface": "light"
+    },
+    {
+      "piece": "headline",
+      "x": 446,
+      "y": 285,
+      "lines": [
+        "tenavu"
+      ],
+      "size": 128,
+      "surface": "light"
+    },
+    {
+      "piece": "headline",
+      "x": 446,
+      "y": 367,
+      "lines": [
+        "Open-source building blocks",
+        "for Mule 4"
+      ],
+      "size": 48,
+      "surface": "light"
+    }
+  ]
+}

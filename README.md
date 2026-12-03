@@ -9,6 +9,7 @@ Community files, brand and organization profile of the
 |---|---|---|
 | [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SUPPORT.md`](SUPPORT.md) | Community health files | Default for every repository of the organization that has none of its own |
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE), [`.github/pull_request_template.md`](.github/pull_request_template.md) | Issue forms and pull request template | Same default |
+| [`brand/`](brand) | Logo, icons, banners and social images, built from specs | Uploaded by hand or linked; see its [README](brand/README.md) |
 | [`TRADEMARKS.md`](TRADEMARKS.md) | Use of the name and logos | Linked from the other files; not a GitHub default |
 
 A repository overrides a default by adding its own file. `LICENSE` is never inherited: each

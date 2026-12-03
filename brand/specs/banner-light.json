@@ -1,0 +1,43 @@
+{
+  "id": "banner-light",
+  "title": "tenavu",
+  "description": "tenavu: open-source building blocks for Mule 4.",
+  "format": "banner",
+  "background": "neutral",
+  "rings": {
+    "cx": 258,
+    "cy": 210,
+    "radius": 159
+  },
+  "pieces": [
+    {
+      "piece": "symbol",
+      "x": 130,
+      "y": 82,
+      "scale": 8,
+      "brand": "tenavu",
+      "surface": "light"
+    },
+    {
+      "piece": "headline",
+      "x": 434,
+      "y": 179,
+      "lines": [
+        "tenavu"
+      ],
+      "size": 116,
+      "surface": "light"
+    },
+    {
+      "piece": "headline",
+      "x": 434,
+      "y": 257,
+      "lines": [
+        "Open-source building blocks",
+        "for Mule 4"
+      ],
+      "size": 46,
+      "surface": "light"
+    }
+  ]
+}
