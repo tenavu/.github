@@ -1,7 +1,7 @@
 # tenavu/.github: project context
 
 The organization repository of tenavu: default community health files for every repository of
-the organization, and the brand assets.
+the organization, the brand assets and the organization profile.
 
 ## Technology
 
@@ -20,15 +20,20 @@ Article: none
 - Test: `ruby -ryaml -e 'Dir[".github/ISSUE_TEMPLATE/*.yml"].each { |f| YAML.load_file(f) }'`;
   every relative link in a Markdown file points at a file that exists; `npm run check --prefix brand`
 - Run locally: not applicable
-- Deliver and verify: a merge into `main` is live. Check with
+- Deliver and verify: a merge into `main` is live. Check,
   for `tenavu-log` and `tenavu-contract`,
   `gh api repos/tenavu/<repo>/community/profile` (contributing, code of conduct, templates) and
   `gh api graphql -f query='{repository(owner:"tenavu",name:"<repo>"){isSecurityPolicyEnabled securityPolicyUrl}}'`,
-  then open each one's "New issue" page (support and security links) and the changed file on GitHub
+  then open each one's "New issue" page (support and security links) and the changed file on GitHub.
+  For the profile or the banners, open github.com/tenavu in light, dark and at phone width: the
+  banner loads, the diagram renders and every link resolves
 
 ## Rules for this repository
 
 - Repository text is in English.
+- The profile lists no install snippet before the first publication, and its product table and
+  the sentence under it are updated by hand when a status changes or a version is published (no
+  version column: it scrolls sideways on a phone).
 - Nothing under `brand/svg` or `brand/png` is edited by hand: change the spec and rebuild.
 - Files here are inherited by every repository of the organization: write them for the whole
   family, with absolute links where a relative one would break in another repository.
