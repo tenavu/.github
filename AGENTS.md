@@ -24,9 +24,9 @@ Article: none
 - Required checks on `main`: `brand`, `workflows / lint`. Renaming a job changes the ruleset
 - Deliver and verify: a merge into `main` is live, except a `workflow_call` file, which reaches a
   repository only when it re-pins. Before merging a change to one, get a green run of a caller branch
-  pinned to the new commit; after merging, re-pin each caller (`tenavu-log` calls all three,
+  pinned to the new commit; after merging, re-pin each caller (`tenavu-logger` calls all three,
   `tenavu-contract` calls `actionlint.yml`) and check its run on `main`. For the rest, check,
-  for `tenavu-log` and `tenavu-contract`,
+  for `tenavu-logger` and `tenavu-contract`,
   `gh api repos/tenavu/<repo>/community/profile` (contributing, code of conduct, templates) and
   `gh api graphql -f query='{repository(owner:"tenavu",name:"<repo>"){isSecurityPolicyEnabled securityPolicyUrl}}'`,
   then open each one's "New issue" page (support and security links) and the changed file on GitHub.

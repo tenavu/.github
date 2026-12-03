@@ -1,7 +1,7 @@
 {
-  "id": "social-tenavu-log",
-  "title": "tenavu-log",
-  "description": "tenavu-log: Structured logging connector for Mule 4.",
+  "id": "social-tenavu-logger",
+  "title": "tenavu-logger",
+  "description": "tenavu-logger: Structured logging connector for Mule 4.",
   "format": "social",
   "background": "neutral",
   "rings": {
@@ -24,7 +24,7 @@
       "x": 446,
       "y": 284,
       "lines": [
-        "tenavu-log"
+        "tenavu-logger"
       ],
       "size": 112,
       "surface": "light"
