@@ -3,7 +3,7 @@
 //   node build.mjs --check  fails when a committed SVG differs from its spec, or a PNG was not rendered from it
 // PNGs need Google Chrome or Chromium (set CHROME to its executable if it is elsewhere). The SVGs are
 // byte-for-byte reproducible; PNG bytes depend on the browser version, so --check compares their size and
-// the hash of the SVG each one was rendered from (png-sources.json), not their pixels.
+// the hashes of each PNG and of the SVG it was rendered from (png-sources.json).
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -33,7 +33,8 @@ const PNGS = [
   ...SOCIAL.map((name) => [`social-${name}`, `social-${name}-1280x640`, 1280, 640]),
 ];
 const SOURCES = join(root, "png-sources.json");
-const hash = (svg) => createHash("sha256").update(readFileSync(join(root, "svg", `${svg}.svg`))).digest("hex");
+const sha256 = (...path) => createHash("sha256").update(readFileSync(join(root, ...path))).digest("hex");
+const hashes = (svg, png) => ({ svg: sha256("svg", `${svg}.svg`), png: sha256("png", `${png}.png`) });
 
 const draw = (name, out) =>
   execFileSync(process.execPath, [cover, join(root, "specs", `${name}.json`), "--out", out], { stdio: ["ignore", "ignore", "inherit"] });
@@ -56,8 +57,10 @@ if (process.argv.includes("--check")) {
   for (const [svg, png, width, height] of PNGS) {
     const file = join(root, "png", `${png}.png`);
     if (!existsSync(file) || pngSize(file).join("x") !== `${width}x${height}`) problems.push(`png/${png}.png is missing or not ${width}x${height}`);
-    else if (!existsSync(join(root, "svg", `${svg}.svg`)) || sources[png] !== hash(svg)) problems.push(`png/${png}.png was not rendered from the current svg/${svg}.svg`);
+    else if (!existsSync(join(root, "svg", `${svg}.svg`)) || JSON.stringify(sources[png]) !== JSON.stringify(hashes(svg, png)))
+      problems.push(`png/${png}.png is not the render of the current svg/${svg}.svg`);
   }
+  for (const key of Object.keys(sources)) if (!PNGS.some(([, png]) => png === key)) problems.push(`png-sources.json lists ${key}, which build.mjs does not render`);
   const known = new Set([...SVGS.map((n) => `${n}.svg`), ...PNGS.map(([, n]) => `${n}.png`), ...SVGS.map((n) => `${n}.json`)]);
   for (const dir of ["svg", "png", "specs"]) for (const f of readdirSync(join(root, dir))) if (!f.startsWith(".") && !known.has(f)) problems.push(`${dir}/${f} is not built by build.mjs`);
   rmSync(tmp, { recursive: true, force: true });
@@ -146,7 +149,7 @@ try {
     writeFileSync(join(root, "png", `${png}.png`), bytes);
     console.log(`wrote png/${png}.png`);
   }
-  writeFileSync(SOURCES, `${JSON.stringify(Object.fromEntries(rendered.map(([svg, png]) => [png, hash(svg)])), null, 2)}\n`);
+  writeFileSync(SOURCES, `${JSON.stringify(Object.fromEntries(rendered.map(([svg, png]) => [png, hashes(svg, png)])), null, 2)}\n`);
 } finally {
   clearTimeout(timer);
   chrome.kill();
