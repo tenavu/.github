@@ -1,6 +1,6 @@
 # tenavu/.github
 
-Community files, brand and organization profile of the
+Community files of the
 [tenavu](https://github.com/tenavu) family of open-source Mule 4 connectors.
 
 ## What is here
@@ -12,12 +12,13 @@ Community files, brand and organization profile of the
 | [`brand/`](brand) | Logo, icons, banners and social images, built from specs | Uploaded by hand or linked; see its [README](brand/README.md) |
 | [`TRADEMARKS.md`](TRADEMARKS.md) | Use of the name and logos | Linked from the other files; not a GitHub default |
 
-A repository overrides a default by adding its own file. `LICENSE` is never inherited: each
-repository carries its own.
+A repository overrides a default by adding its own file. Issue forms are all or nothing: any
+file in a repository's own `.github/ISSUE_TEMPLATE/` replaces every default one. `LICENSE` is
+never inherited: each repository carries its own.
 
-## Licence
+## License
 
-[Apache-2.0](LICENSE), except the tenavu name, logos and brand files: see
+[Apache-2.0](LICENSE), except the tenavu name and logos: see
 [TRADEMARKS.md](TRADEMARKS.md) and [NOTICE](NOTICE).
 
 ---

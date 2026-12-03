@@ -8,8 +8,8 @@
 
 ## Documentation
 
-<!-- One line per documentation surface this change affects:
-`- <surface>: updated: <paths>` or `- <surface>: n/a: <reason>` -->
+<!-- Keep the "S3 Docs" block: one line per document your change affects,
+`- <document>: updated: <paths>`, or `- <document>: n/a: <why nothing changes>`. -->
 
 S3 Docs:
 - README: n/a: <reason>
@@ -17,5 +17,5 @@ S3 Docs:
 ## Checklist
 
 - [ ] The title is a [Conventional Commit](https://www.conventionalcommits.org/)
-- [ ] Every commit is signed off (`git commit -s`), see CONTRIBUTING
+- [ ] Every commit is signed off (`git commit -s`) if you are not a maintainer, see CONTRIBUTING
 - [ ] No secrets, real personal data or employer material

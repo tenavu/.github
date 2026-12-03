@@ -37,3 +37,8 @@ The data policy of the [tenavu contract](https://github.com/tenavu/tenavu-contra
 is a best-effort control over known formats and field names, and the contract lists what it
 does not cover. A value that gets through one of those documented gaps is a feature request,
 not a vulnerability. A value that gets through where the contract says it is masked is one.
+
+---
+
+tenavu is not affiliated with or endorsed by Salesforce or MuleSoft. Mule and MuleSoft are
+trademarks of Salesforce, Inc.
