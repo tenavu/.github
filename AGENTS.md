@@ -38,6 +38,9 @@ Article: none
 - Repository text is in English.
 - The workflows with `on: workflow_call` are called by the other tenavu repositories, pinned by
   commit SHA: a change to an input or a job name changes every caller (and its required checks).
+- Dependabot (`.github/dependabot.yml`) also bumps actions inside the `workflow_call` files, and CI
+  here runs only `actionlint.yml` of them. A pull request of its that changes `mule-extension.yml` or
+  `openspec.yml` is verified as any change to them (Deliver and verify): a green CI is not enough.
 - The profile lists no install snippet before the first publication, and its product table and
   the sentence under it are updated by hand when a status changes or a version is published (no
   version column: it scrolls sideways on a phone).
