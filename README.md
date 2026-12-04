@@ -23,8 +23,10 @@ never inherited: each repository carries its own.
 None takes a secret, by decision: a public repository holds no MuleSoft EE credential, tests run
 on the CE runtime, and a pull request from a fork runs the same checks (after a maintainer approves
 a first-time contributor's run). Call them from a job
-under `on: pull_request` and `push` to `main`, pinned by the full commit SHA, with
-`permissions: { contents: read }` on the job.
+under `on: pull_request` and `push` to `main`, pinned by the full commit SHA of a version tag of
+this repository, with the tag in a comment on the same line, and
+`permissions: { contents: read }` on the job. Dependabot proposes the next tag to a pin on a
+tagged commit, and rewrites the tag in the comment.
 
 | Workflow | What it runs | Check name |
 |---|---|---|
@@ -35,7 +37,7 @@ under `on: pull_request` and `push` to `main`, pinned by the full commit SHA, wi
 ```yaml
 jobs:
   build:
-    uses: tenavu/.github/.github/workflows/mule-extension.yml@<commit SHA> # main, <date>
+    uses: tenavu/.github/.github/workflows/mule-extension.yml@<commit SHA of the tag> # vX.Y.Z
     permissions:
       contents: read
 ```
