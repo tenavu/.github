@@ -14,8 +14,9 @@ contract. Apache-2.0.
 | [logger](https://github.com/tenavu/tenavu-logger#readme) | Structured, masked logs | building |
 | errors | Consistent error bodies | planned |
 | audit | Who did what, to what | planned |
+| [skills](https://github.com/tenavu/tenavu-skills#readme) | Claude Code plugins for Mule 4 and APIs (MIT) | available |
 
-Each name is `tenavu-<product>`. No version is published yet.
+Each name is `tenavu-<product>`. No connector version is published yet.
 
 ## One contract, many connectors
 
