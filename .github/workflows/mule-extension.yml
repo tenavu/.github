@@ -34,7 +34,7 @@ env:
   MAVEN_ARGS: >-
     -B -ntp
     -Daether.connector.connectTimeout=30000
-    -Daether.connector.requestTimeout=120000
+    -Daether.connector.requestTimeout=30000
     -Daether.connector.http.retryHandler.count=5
 
 jobs:
@@ -70,7 +70,19 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: maven
+      # Not setup-java's `cache: maven`: its key is the hash of every pom.xml and it has no fallback, so
+      # any change to a pom downloaded everything again, from repository.mulesoft.org too, which
+      # sometimes stalls for minutes on a hosted runner. A cache of an older pom is restored, and
+      # only main saves one.
+      - name: Maven repository cache
+        id: maven-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ inputs.maven-profiles || 'default' }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ inputs.maven-profiles || 'default' }}-
+            maven-${{ runner.os }}-
       - name: Maven ${{ env.MAVEN_VERSION }}
         run: |
           set -euo pipefail
@@ -81,6 +93,20 @@ jobs:
           mkdir -p "$RUNNER_TEMP/maven"
           tar -xzf "$archive" -C "$RUNNER_TEMP/maven" --strip-components=1
           echo "$RUNNER_TEMP/maven/bin" >>"$GITHUB_PATH"
+      - name: Resolve the build
+        env:
+          MAVEN_PROFILES: ${{ inputs.maven-profiles }}
+        run: |
+          set -euo pipefail
+          # Reads the pom and fetches its build extension and plugins, nothing else: a stalled
+          # repository is tried again here, and the build below still fails on its own errors.
+          [[ -z $MAVEN_PROFILES || $MAVEN_PROFILES =~ ^[a-z][a-z0-9-]*(,[a-z][a-z0-9-]*)*$ ]] ||
+            { echo "::error::maven-profiles must be profile names separated by commas"; exit 1; }
+          for attempt in 1 2 3; do
+            timeout 240 mvn -q validate ${MAVEN_PROFILES:+-P"$MAVEN_PROFILES"} && exit 0
+            echo "::warning::resolving the build failed (attempt $attempt of 3)"
+          done
+          exit 1
       - name: Build and test
         env:
           MAVEN_PROFILES: ${{ inputs.maven-profiles }}
@@ -90,3 +116,9 @@ jobs:
           [[ -z $MAVEN_PROFILES || $MAVEN_PROFILES =~ ^[a-z][a-z0-9-]*(,[a-z][a-z0-9-]*)*$ ]] ||
             { echo "::error::maven-profiles must be profile names separated by commas"; exit 1; }
           mvn clean verify ${MAVEN_PROFILES:+-P"$MAVEN_PROFILES"}
+      - name: Save the Maven repository cache
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.maven-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: ${{ steps.maven-cache.outputs.cache-primary-key }}
