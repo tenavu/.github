@@ -30,7 +30,7 @@ tagged commit, and rewrites the tag in the comment.
 
 | Workflow | What it runs | Check name |
 |---|---|---|
-| [`mule-extension.yml`](.github/workflows/mule-extension.yml) | `mvn clean verify` on Java 17 (with `maven-profiles: integration`, `-Pintegration`); with `check-contract-files: true`, first compares the `tenavu-contract` copies with the commit in `src/test/resources/contract/commit`, using the caller's `scripts/contract-files.sh`; that commit must be on the contract's `main` | `<job> / verify` |
+| [`mule-extension.yml`](.github/workflows/mule-extension.yml) | `mvn clean verify` on Java 17 (with `maven-profiles: integration`, `-Pintegration`); with `check-contract-files: true`, first compares the `tenavu-contract` copies with the commit in `src/test/resources/contract/commit`, using the caller's `scripts/contract-files.sh`; that commit must be on the contract's `main` | ; the Maven repository is restored from the cache of an older pom when the pom changed, and `main` saves it; resolving the build is retried three times before the build runs `<job> / verify` |
 | [`openspec.yml`](.github/workflows/openspec.yml) | `openspec validate --all --strict` | `<job> / validate` |
 | [`actionlint.yml`](.github/workflows/actionlint.yml) | `actionlint` on the caller's workflows | `<job> / lint` |
 
