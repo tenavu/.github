@@ -4,7 +4,8 @@ name: mule-extension
 # `mvn clean verify`. It needs no secret: every artifact comes from Maven Central and MuleSoft's
 # public releases repository, and the tests run on the CE runtime, so a pull request from a fork
 # gets the same run. Tests that need the EE runtime stay behind a Maven profile and do not run here.
-# The required check is named "<caller job id> / verify".
+# With maven-profiles, the same build runs with those profiles (a caller calls it twice: the default
+# build and the slower part, each as a job of its own). The required check is named "<caller job id> / verify".
 #
 # With check-contract-files, it first checks that the caller's copies of tenavu-contract files equal
 # the commit it pins (the caller's scripts/contract-files.sh); the contract vectors themselves run in
@@ -17,6 +18,10 @@ on:
         description: Compare the caller's copies of tenavu-contract files with the pinned commit
         type: boolean
         default: false
+      maven-profiles:
+        description: Maven profiles to activate, comma separated (for example integration), to run a slower part of the build as a job of its own
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -77,4 +82,11 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP/maven" --strip-components=1
           echo "$RUNNER_TEMP/maven/bin" >>"$GITHUB_PATH"
       - name: Build and test
-        run: mvn clean verify
+        env:
+          MAVEN_PROFILES: ${{ inputs.maven-profiles }}
+        run: |
+          set -euo pipefail
+          # Names only, so nothing else can reach the command line.
+          [[ -z $MAVEN_PROFILES || $MAVEN_PROFILES =~ ^[a-z][a-z0-9-]*(,[a-z][a-z0-9-]*)*$ ]] ||
+            { echo "::error::maven-profiles must be profile names separated by commas"; exit 1; }
+          mvn clean verify ${MAVEN_PROFILES:+-P"$MAVEN_PROFILES"}
