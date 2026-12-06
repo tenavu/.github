@@ -15,6 +15,7 @@ contract (Apache-2.0), and Claude Code plugins for building Mule 4 applications 
 | errors | Consistent error bodies | planned |
 | audit | Who did what, to what | planned |
 | [skills](https://github.com/tenavu/tenavu-skills#readme) | Claude Code plugins for Mule 4 and APIs | available |
+| [tools](https://github.com/tenavu/tenavu-tools#readme) | Local tools for MuleSoft development, starting with Secure Properties | available |
 
 Each name is `tenavu-<product>`. No connector or contract version is published yet.
 
