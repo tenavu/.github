@@ -1,14 +1,171 @@
 {
   "id": "social-tenavu-logger",
   "title": "tenavu-logger",
-  "description": "tenavu-logger: Structured logging connector for Mule 4.",
+  "description": "tenavu-logger: Structured, masked logs for Mule 4.",
   "format": "social",
   "background": "neutral",
-  "rings": {
-    "cx": 254,
-    "cy": 320,
-    "radius": 179
-  },
+  "traces": [
+    {
+      "points": [
+        [
+          234,
+          193
+        ],
+        [
+          234,
+          97
+        ],
+        [
+          258,
+          73
+        ],
+        [
+          1300,
+          73
+        ]
+      ]
+    },
+    {
+      "points": [
+        [
+          234,
+          447
+        ],
+        [
+          234,
+          543
+        ],
+        [
+          258,
+          567
+        ],
+        [
+          1300,
+          567
+        ]
+      ]
+    },
+    {
+      "points": [
+        [
+          260,
+          193
+        ],
+        [
+          260,
+          128
+        ],
+        [
+          284,
+          104
+        ],
+        [
+          1160,
+          104
+        ]
+      ],
+      "pad": true
+    },
+    {
+      "points": [
+        [
+          260,
+          447
+        ],
+        [
+          260,
+          512
+        ],
+        [
+          284,
+          536
+        ],
+        [
+          1160,
+          536
+        ]
+      ],
+      "pad": true
+    },
+    {
+      "points": [
+        [
+          286,
+          193
+        ],
+        [
+          286,
+          160
+        ],
+        [
+          310,
+          136
+        ],
+        [
+          950,
+          136
+        ]
+      ],
+      "pad": true
+    },
+    {
+      "points": [
+        [
+          286,
+          447
+        ],
+        [
+          286,
+          480
+        ],
+        [
+          310,
+          504
+        ],
+        [
+          950,
+          504
+        ]
+      ],
+      "pad": true
+    },
+    {
+      "points": [
+        [
+          118,
+          230.0
+        ],
+        [
+          -20,
+          230.0
+        ]
+      ]
+    },
+    {
+      "points": [
+        [
+          118,
+          290.0
+        ],
+        [
+          -20,
+          290.0
+        ]
+      ]
+    },
+    {
+      "points": [
+        [
+          118,
+          350.0
+        ],
+        [
+          -20,
+          350.0
+        ]
+      ]
+    }
+  ],
   "pieces": [
     {
       "piece": "symbol",
@@ -16,28 +173,29 @@
       "y": 176,
       "scale": 9,
       "brand": "tenavu",
+      "form": "part",
       "surface": "light",
       "sign": "log"
     },
     {
       "piece": "headline",
-      "x": 446,
+      "x": 452,
       "y": 284,
       "lines": [
         "tenavu-logger"
       ],
-      "size": 112,
+      "size": 92,
       "surface": "light"
     },
     {
       "piece": "headline",
-      "x": 446,
-      "y": 366,
+      "x": 452,
+      "y": 368,
       "lines": [
-        "Structured logging connector",
+        "Structured, masked logs",
         "for Mule 4"
       ],
-      "size": 48,
+      "size": 46,
       "surface": "light"
     }
   ]
