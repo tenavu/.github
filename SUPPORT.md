@@ -18,8 +18,8 @@ your employer or a customer before you post logs, configuration or code.
 ## What is supported
 
 The connectors target **Mule 4.9 or later** on **Java 17**. Only a `1.0.0-SNAPSHOT` of
-each is published, to try; each connector's `README.md` will say which versions its releases are tested on. Fixes go into
-the latest released version only.
+each is published, to try; the `docs/` folder of each connector says where it was tested. After
+the first release, fixes go into the latest released version only.
 
 Questions about the Mule runtime, Anypoint Platform or other vendors' products belong with
 their vendors.

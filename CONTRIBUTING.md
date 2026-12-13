@@ -14,15 +14,16 @@ By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.git
   you do not build something that will not be merged.
 - **Behaviour shared by the connectors** (log fields, data policy, error body, audit event) is
   owned by [`tenavu-contract`](https://github.com/tenavu/tenavu-contract): change it there
-  first. Each connector then takes it in a pull request of its own, after that one is merged
-  ([the order](https://tenavu.com/docs/contribute/#what-a-change-in-the-contract-reaches)).
+  first. Each connector that follows that part then takes it in a pull request of its own, after
+  the contract's is merged ([the order](https://tenavu.com/docs/contribute/#what-a-change-in-the-contract-reaches)).
 - **A vulnerability:** never in an issue; see the [security policy](https://github.com/tenavu/.github/blob/main/SECURITY.md).
 
 ## Pull requests
 
 1. Fork, and branch from `main`.
-2. One change per pull request, with tests for the behaviour it changes. For a connector,
-   [tenavu-tests](https://tenavu.com/docs/contribute/tests/) runs your version inside whole Mule applications.
+2. One change per pull request, with tests for the behaviour it changes. If a
+   connector change affects how an application starts, or two connectors together, also run
+   [tenavu-tests](https://tenavu.com/docs/contribute/tests/) and say in the pull request what you ran.
 3. Update the documentation in the same pull request, and say which in the template's
    "S3 Docs" block: one line per document, or `n/a` with the reason.
 4. Give the pull request and its commits [Conventional Commits](https://www.conventionalcommits.org/)
@@ -30,7 +31,7 @@ By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.git
    numbers once releases are automated.
 5. Sign off every commit (below).
 
-CI runs on every pull request, with no secret. On your first contribution a maintainer has to
+Where a repository has CI, it runs on every pull request, with no secret. On your first contribution a maintainer has to
 approve the run. A change under `.github/workflows/` can change what a check does, so a maintainer
 reviews it line by line.
 
@@ -54,8 +55,8 @@ your job, check that your employer allows it.
 
 ## License
 
-Contributions are licensed under the license of the repository you contribute to
-(Apache-2.0), as section 5 of that license says. The license does not cover the tenavu name
+Contributions are licensed under the license of the repository you contribute to: Apache-2.0
+(its section 5 says so), or MIT for `tenavu-skills`. The license does not cover the tenavu name
 and logos: see [TRADEMARKS.md](https://github.com/tenavu/.github/blob/main/TRADEMARKS.md).
 
 ---

@@ -19,7 +19,7 @@ Documentation, in English and Portuguese: **[tenavu.com](https://tenavu.com)**
 | [skills](https://github.com/tenavu/tenavu-skills#readme) | Claude Code plugins for Mule 4 and APIs | available |
 | [tools](https://github.com/tenavu/tenavu-tools#readme) | Local tools for MuleSoft development, starting with Secure Properties | from source |
 
-Each name is `tenavu-<product>`. Version 1.0.0 of the connectors is not out yet: what you can try today is the `1.0.0-SNAPSHOT`, and it can change. The contract is a draft, and the tools have no release: run them from a clone.
+Each name is `tenavu-<product>`. Version 1.0.0 of the connectors is not out yet: today there is a `1.0.0-SNAPSHOT`, to try, and it can change. The tools have no release: run them from a clone.
 
 To see the three connectors in one application, start with [the example](https://tenavu.com/example/).
 
@@ -33,7 +33,7 @@ flowchart TD
   C --> A["tenavu-audit"]
 ```
 
-Each connector is released on its own. What they share is the contract, not code.
+Each connector is released on its own. None needs another.
 
 ## Take part
 
