@@ -27,8 +27,8 @@ agree another date.
 
 ## Supported versions
 
-Nothing is published yet. After the first release, security fixes go into the latest
-released version of each connector only.
+Only a `1.0.0-SNAPSHOT` of each connector is published, to try. After the first release,
+security fixes go into the latest released version of each connector only.
 
 ## Masking is not a guarantee
 

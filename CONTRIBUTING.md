@@ -2,7 +2,8 @@
 
 Thank you for helping. This guide applies to every repository of the
 [tenavu](https://github.com/tenavu) family; a repository's own `README.md` (and `AGENTS.md`,
-where there is one) adds its build and test commands.
+where there is one) adds its build and test commands. To change a connector, read
+[Change a connector](https://tenavu.com/docs/contribute/) too: where the code is and how to test it.
 
 By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.github/blob/main/CODE_OF_CONDUCT.md).
 
@@ -13,13 +14,15 @@ By taking part you agree to the [Code of Conduct](https://github.com/tenavu/.git
   you do not build something that will not be merged.
 - **Behaviour shared by the connectors** (log fields, data policy, error body, audit event) is
   owned by [`tenavu-contract`](https://github.com/tenavu/tenavu-contract): change it there
-  first.
+  first. Each connector then takes it in a pull request of its own, after that one is merged
+  ([the order](https://tenavu.com/docs/contribute/#what-a-change-in-the-contract-reaches)).
 - **A vulnerability:** never in an issue; see the [security policy](https://github.com/tenavu/.github/blob/main/SECURITY.md).
 
 ## Pull requests
 
 1. Fork, and branch from `main`.
-2. One change per pull request, with tests for the behaviour it changes.
+2. One change per pull request, with tests for the behaviour it changes. For a connector,
+   [tenavu-tests](https://tenavu.com/docs/contribute/tests/) runs your version inside whole Mule applications.
 3. Update the documentation in the same pull request, and say which in the template's
    "S3 Docs" block: one line per document, or `n/a` with the reason.
 4. Give the pull request and its commits [Conventional Commits](https://www.conventionalcommits.org/)
