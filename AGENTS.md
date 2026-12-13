@@ -44,9 +44,13 @@ Article: none
 - Dependabot (`.github/dependabot.yml`) also bumps actions inside the `workflow_call` files, and CI
   here runs only `actionlint.yml` of them. A pull request of its that changes `mule-extension.yml` or
   `openspec.yml` is verified as any change to them (Deliver and verify): a green CI is not enough.
-- The profile lists no install snippet before the first publication, and its product table and
-  the sentence under it are updated by hand when a status changes or a version is published (no
-  version column: it scrolls sideways on a phone).
+- The profile lists no install snippet before the first publication. Its badges update themselves: the
+  CI ones come from GitHub, and the version ones from shields.io, which reads the snapshots repository of
+  Maven Central (the tag, for `tenavu-skills`). They sit under the description, because a third column
+  scrolls sideways on a phone. When 1.0.0 is published, change by hand: the address in the three version
+  badges to the releases repository, and the sentence under the table.
+- A change to a file that GitHub does not read from here (social previews, avatar, App logo) ends with
+  the owner's upload: brand/README.md says where.
 - Nothing under `brand/svg` or `brand/png` is edited by hand: change the spec and rebuild.
 - Files here are inherited by every repository of the organization: write them for the whole
   family, with absolute links where a relative one would break in another repository.

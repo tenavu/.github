@@ -1,0 +1,484 @@
+{
+  "id": "family",
+  "title": "The three connectors and the contract they share",
+  "description": "Diagram. Three tenavu connectors inside your Mule application. tenavu-logger writes what happened: one line of JSON for each event. tenavu-errors gives what the caller sees: one error body, always the same shape. tenavu-audit records who did what: one audit event for each action. All three follow tenavu-contract: the same names for the same things, and one id that links the three.",
+  "format": "board",
+  "drawings": {
+    "wide": {
+      "height": 1630,
+      "pieces": [
+        {
+          "piece": "boardPanel",
+          "x": 60,
+          "y": 60,
+          "width": 2980,
+          "height": 700
+        },
+        {
+          "piece": "boardLabel",
+          "x": 1550,
+          "y": 160,
+          "lines": [
+            "Your Mule application"
+          ],
+          "room": 2000,
+          "size": 60,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardChip",
+          "cx": 560,
+          "cy": 396,
+          "width": 308,
+          "height": 308,
+          "pins": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "pinStep": 60,
+          "symbol": "list",
+          "symbolSize": 190
+        },
+        {
+          "piece": "boardLabel",
+          "x": 560,
+          "y": 670,
+          "lines": [
+            "`tenavu-logger`"
+          ],
+          "room": 900,
+          "size": 60,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardArrow",
+          "points": [
+            [
+              560,
+              765
+            ],
+            [
+              560,
+              960
+            ]
+          ]
+        },
+        {
+          "piece": "boardLabel",
+          "x": 560,
+          "y": 1050,
+          "lines": [
+            "What happened"
+          ],
+          "room": 940,
+          "size": 60,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 560,
+          "y": 1125,
+          "lines": [
+            "one line of JSON",
+            "for each event"
+          ],
+          "room": 940,
+          "size": 52,
+          "anchor": "middle"
+        },
+        {
+          "piece": "boardChip",
+          "cx": 1550,
+          "cy": 396,
+          "width": 308,
+          "height": 308,
+          "pins": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "pinStep": 60,
+          "symbol": "braces",
+          "symbolSize": 190
+        },
+        {
+          "piece": "boardLabel",
+          "x": 1550,
+          "y": 670,
+          "lines": [
+            "`tenavu-errors`"
+          ],
+          "room": 900,
+          "size": 60,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardArrow",
+          "points": [
+            [
+              1550,
+              765
+            ],
+            [
+              1550,
+              960
+            ]
+          ]
+        },
+        {
+          "piece": "boardLabel",
+          "x": 1550,
+          "y": 1050,
+          "lines": [
+            "What the caller sees"
+          ],
+          "room": 940,
+          "size": 60,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 1550,
+          "y": 1125,
+          "lines": [
+            "one error body,",
+            "always the same shape"
+          ],
+          "room": 940,
+          "size": 52,
+          "anchor": "middle"
+        },
+        {
+          "piece": "boardChip",
+          "cx": 2540,
+          "cy": 396,
+          "width": 308,
+          "height": 308,
+          "pins": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "pinStep": 60,
+          "symbol": "checklist",
+          "symbolSize": 190
+        },
+        {
+          "piece": "boardLabel",
+          "x": 2540,
+          "y": 670,
+          "lines": [
+            "`tenavu-audit`"
+          ],
+          "room": 900,
+          "size": 60,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardArrow",
+          "points": [
+            [
+              2540,
+              765
+            ],
+            [
+              2540,
+              960
+            ]
+          ]
+        },
+        {
+          "piece": "boardLabel",
+          "x": 2540,
+          "y": 1050,
+          "lines": [
+            "Who did what"
+          ],
+          "room": 940,
+          "size": 60,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 2540,
+          "y": 1125,
+          "lines": [
+            "one audit event",
+            "for each action"
+          ],
+          "room": 940,
+          "size": 52,
+          "anchor": "middle"
+        },
+        {
+          "piece": "boardPanel",
+          "x": 60,
+          "y": 1270,
+          "width": 2980,
+          "height": 300
+        },
+        {
+          "piece": "boardChip",
+          "cx": 732,
+          "cy": 1420,
+          "width": 180,
+          "height": 180,
+          "pins": [
+            "left",
+            "right"
+          ],
+          "pinStep": 60,
+          "symbol": "shapes",
+          "symbolSize": 111
+        },
+        {
+          "piece": "boardLabel",
+          "x": 900,
+          "y": 1400,
+          "lines": [
+            "`tenavu-contract`"
+          ],
+          "room": 1200,
+          "size": 60,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 900,
+          "y": 1480,
+          "lines": [
+            "The same names for the same things, and one id that links the three"
+          ],
+          "room": 2000,
+          "size": 52
+        }
+      ]
+    },
+    "standing": {
+      "height": 2140,
+      "pieces": [
+        {
+          "piece": "boardPanel",
+          "x": 30,
+          "y": 30,
+          "width": 1080,
+          "height": 1500
+        },
+        {
+          "piece": "boardLabel",
+          "x": 570,
+          "y": 130,
+          "lines": [
+            "Your Mule application"
+          ],
+          "room": 1000,
+          "size": 56,
+          "anchor": "middle",
+          "bold": true
+        },
+        {
+          "piece": "boardChip",
+          "cx": 256,
+          "cy": 366,
+          "width": 308,
+          "height": 308,
+          "pins": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "pinStep": 60,
+          "symbol": "list",
+          "symbolSize": 190
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 280,
+          "lines": [
+            "`tenavu-logger`"
+          ],
+          "room": 600,
+          "size": 56,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 365,
+          "lines": [
+            "What happened"
+          ],
+          "room": 600,
+          "size": 50,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 435,
+          "lines": [
+            "one line of JSON",
+            "for each event"
+          ],
+          "room": 600,
+          "size": 46
+        },
+        {
+          "piece": "boardChip",
+          "cx": 256,
+          "cy": 806,
+          "width": 308,
+          "height": 308,
+          "pins": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "pinStep": 60,
+          "symbol": "braces",
+          "symbolSize": 190
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 720,
+          "lines": [
+            "`tenavu-errors`"
+          ],
+          "room": 600,
+          "size": 56,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 805,
+          "lines": [
+            "What the caller sees"
+          ],
+          "room": 600,
+          "size": 50,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 875,
+          "lines": [
+            "one error body,",
+            "always the same shape"
+          ],
+          "room": 600,
+          "size": 46
+        },
+        {
+          "piece": "boardChip",
+          "cx": 256,
+          "cy": 1246,
+          "width": 308,
+          "height": 308,
+          "pins": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "pinStep": 60,
+          "symbol": "checklist",
+          "symbolSize": 190
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 1160,
+          "lines": [
+            "`tenavu-audit`"
+          ],
+          "room": 600,
+          "size": 56,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 1245,
+          "lines": [
+            "Who did what"
+          ],
+          "room": 600,
+          "size": 50,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 480,
+          "y": 1315,
+          "lines": [
+            "one audit event",
+            "for each action"
+          ],
+          "room": 600,
+          "size": 46
+        },
+        {
+          "piece": "boardPanel",
+          "x": 30,
+          "y": 1610,
+          "width": 1080,
+          "height": 500
+        },
+        {
+          "piece": "boardChip",
+          "cx": 224,
+          "cy": 1834,
+          "width": 244,
+          "height": 244,
+          "pins": [
+            "left",
+            "right"
+          ],
+          "pinStep": 60,
+          "symbol": "shapes",
+          "symbolSize": 151
+        },
+        {
+          "piece": "boardLabel",
+          "x": 420,
+          "y": 1770,
+          "lines": [
+            "`tenavu-contract`"
+          ],
+          "room": 660,
+          "size": 56,
+          "bold": true
+        },
+        {
+          "piece": "boardLabel",
+          "x": 420,
+          "y": 1860,
+          "lines": [
+            "The same names for",
+            "the same things, and one",
+            "id that links the three"
+          ],
+          "room": 660,
+          "size": 46
+        }
+      ]
+    }
+  }
+}

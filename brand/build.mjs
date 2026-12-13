@@ -15,12 +15,17 @@ const root = dirname(fileURLToPath(import.meta.url));
 const cover = join(root, "node_modules/@brunosouzas/signwright/dist/scripts/cover.js");
 
 // One social preview per repository: add its name here and specs/social-<name>.json.
-const SOCIAL = ["github", "tenavu-contract", "tenavu-logger"];
-// Each name is specs/<name>.json and svg/<name>.svg.
-const SVGS = [
-  "avatar", "favicon", "connector-icon-log", "og", "banner-light", "banner-dark",
-  ...SOCIAL.map((name) => `social-${name}`),
+const SOCIAL = [
+  "github", "site", "tenavu-contract", "tenavu-logger", "tenavu-errors", "tenavu-audit",
+  "tenavu-examples", "tenavu-tests", "tenavu-tools", "tenavu-skills",
 ];
+// Each name is svg/<name>.svg, drawn from specs/<name>.json or from the spec and the layout in DRAWINGS.
+const DRAWINGS = { "family-wide": ["family", "wide"], "family-standing": ["family", "standing"] };
+const SVGS = [
+  "avatar", "favicon", "connector-icon-log", "connector-icon-errors", "connector-icon-audit", "og", "banner-light", "banner-dark",
+  ...Object.keys(DRAWINGS), ...SOCIAL.map((name) => `social-${name}`),
+];
+const specOf = (name) => DRAWINGS[name]?.[0] ?? name;
 // [svg, png file, width, height]
 const PNGS = [
   ["avatar", "avatar-500", 500, 500],
@@ -37,7 +42,7 @@ const sha256 = (...path) => createHash("sha256").update(readFileSync(join(root, 
 const hashes = (svg, png) => ({ svg: sha256("svg", `${svg}.svg`), png: sha256("png", `${png}.png`) });
 
 const draw = (name, out) =>
-  execFileSync(process.execPath, [cover, join(root, "specs", `${name}.json`), "--out", out], { stdio: ["ignore", "ignore", "inherit"] });
+  execFileSync(process.execPath, [cover, join(root, "specs", `${specOf(name)}.json`), "--out", out, ...(DRAWINGS[name] ? ["--layout", DRAWINGS[name][1]] : [])], { stdio: ["ignore", "ignore", "inherit"] });
 
 const pngSize = (file) => {
   const b = readFileSync(file);
@@ -61,7 +66,7 @@ if (process.argv.includes("--check")) {
       problems.push(`png/${png}.png is not the render of the current svg/${svg}.svg`);
   }
   for (const key of Object.keys(sources)) if (!PNGS.some(([, png]) => png === key)) problems.push(`png-sources.json lists ${key}, which build.mjs does not render`);
-  const known = new Set([...SVGS.map((n) => `${n}.svg`), ...PNGS.map(([, n]) => `${n}.png`), ...SVGS.map((n) => `${n}.json`)]);
+  const known = new Set([...SVGS.map((n) => `${n}.svg`), ...PNGS.map(([, n]) => `${n}.png`), ...SVGS.map((n) => `${specOf(n)}.json`)]);
   for (const dir of ["svg", "png", "specs"]) for (const f of readdirSync(join(root, dir))) if (!f.startsWith(".") && !known.has(f)) problems.push(`${dir}/${f} is not built by build.mjs`);
   rmSync(tmp, { recursive: true, force: true });
   if (problems.length) {
