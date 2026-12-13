@@ -13,7 +13,7 @@ The marks in `svg/`, `png/` and `specs/` are **not** under Apache-2.0 (the build
 |---|---|---|
 | [`png/avatar-500.png`](png/avatar-500.png) | 500x500 | GitHub organization avatar |
 | [`png/app-icon-512.png`](png/app-icon-512.png) | 512x512 | Logo of the release GitHub App (no product sign: GitHub crops it to a circle) |
-| `svg/connector-icon-<sign>.svg`: [`log`](svg/connector-icon-log.svg), [`errors`](svg/connector-icon-errors.svg), [`audit`](svg/connector-icon-audit.svg) | vector | For `icon/icon.svg` of each connector, shown in Anypoint Studio and Exchange. `tenavu-logger` still has the mark before this one; the other two have no icon yet |
+| `svg/connector-icon-<sign>.svg`: [`log`](svg/connector-icon-log.svg), [`errors`](svg/connector-icon-errors.svg), [`audit`](svg/connector-icon-audit.svg) | vector | Copied to `icon/icon.svg` of `tenavu-logger`, `tenavu-errors` and `tenavu-audit`, for Anypoint Studio and Exchange |
 | [`svg/favicon.svg`](svg/favicon.svg), [`png/favicon-32.png`](png/favicon-32.png) | 32x32 | Not used yet: [tenavu.com](https://tenavu.com) draws its own favicon |
 | [`png/apple-touch-icon-180.png`](png/apple-touch-icon-180.png) | 180x180 | `apple-touch-icon.png` of tenavu.com |
 | `png/social-<repository>-1280x640.png` (`social-github` is `tenavu/.github`) | 1280x640 | Social preview of each repository |
