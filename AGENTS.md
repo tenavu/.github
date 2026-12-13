@@ -50,7 +50,8 @@ Article: none
   scrolls sideways on a phone. When 1.0.0 is published, change by hand: the address in the three version
   badges to the releases repository, and the sentence under the table.
 - A change to a file that GitHub does not read from here (social previews, avatar, App logo) ends with
-  the owner's upload: brand/README.md says where.
+  the owner's upload: brand/README.md says where. `og-1200x630.png` and `apple-touch-icon-180.png` are
+  copied into `tenavu/site`: a change to one needs a pull request there.
 - Nothing under `brand/svg` or `brand/png` is edited by hand: change the spec and rebuild.
 - Files here are inherited by every repository of the organization: write them for the whole
   family, with absolute links where a relative one would break in another repository.

@@ -1,7 +1,7 @@
 {
   "id": "family",
   "title": "The three connectors and the contract they share",
-  "description": "Diagram. Three tenavu connectors inside your Mule application. tenavu-logger writes what happened: one line of JSON for each event. tenavu-errors gives what the caller sees: one error body, always the same shape. tenavu-audit records who did what: one audit event for each action. All three follow tenavu-contract: the same names for the same things, and one id that links the three.",
+  "description": "Diagram. Three tenavu connectors inside your Mule application. tenavu-logger writes what happened: one line of JSON for each event. tenavu-errors gives what the caller sees: one error body, always the same shape. tenavu-audit records who did what: one audit event for each action. All three follow tenavu-contract: the shapes the three follow, and one id that links them.",
   "format": "board",
   "drawings": {
     "wide": {
@@ -230,7 +230,7 @@
         },
         {
           "piece": "boardChip",
-          "cx": 732,
+          "cx": 862,
           "cy": 1420,
           "width": 180,
           "height": 180,
@@ -244,7 +244,7 @@
         },
         {
           "piece": "boardLabel",
-          "x": 900,
+          "x": 1030,
           "y": 1400,
           "lines": [
             "`tenavu-contract`"
@@ -255,10 +255,10 @@
         },
         {
           "piece": "boardLabel",
-          "x": 900,
+          "x": 1030,
           "y": 1480,
           "lines": [
-            "The same names for the same things, and one id that links the three"
+            "The shapes the three follow, and one id that links them"
           ],
           "room": 2000,
           "size": 52
@@ -471,9 +471,9 @@
           "x": 420,
           "y": 1860,
           "lines": [
-            "The same names for",
-            "the same things, and one",
-            "id that links the three"
+            "The shapes the three",
+            "follow, and one id",
+            "that links them"
           ],
           "room": 660,
           "size": 46

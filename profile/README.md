@@ -11,7 +11,7 @@ Documentation, in English and Portuguese: **[tenavu.com](https://tenavu.com)**
 
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/tenavu/.github/main/brand/svg/family-standing.svg">
-  <img src="https://raw.githubusercontent.com/tenavu/.github/main/brand/svg/family-wide.svg" alt="Three connectors inside your Mule application. tenavu-logger writes what happened: one line of JSON for each event. tenavu-errors gives what the caller sees: one error body, always the same shape. tenavu-audit records who did what: one audit event for each action. All three follow tenavu-contract: the same names for the same things, and one id that links the three.">
+  <img src="https://raw.githubusercontent.com/tenavu/.github/main/brand/svg/family-wide.svg" alt="Three connectors inside your Mule application. tenavu-logger writes what happened: one line of JSON for each event. tenavu-errors gives what the caller sees: one error body, always the same shape. tenavu-audit records who did what: one audit event for each action. All three follow tenavu-contract: the shapes the three follow, and one id that links them.">
 </picture>
 
 Each connector is released on its own. None needs another. To see the three in one application, start with [the example](https://tenavu.com/example/).
@@ -30,6 +30,7 @@ Version 1.0.0 is not out yet: a `SNAPSHOT` is to try, and it can change.
 |---|---|
 | [contract](https://github.com/tenavu/tenavu-contract) | [The shared shapes](https://github.com/tenavu/tenavu-contract/blob/main/docs/contract.md), in draft 1.0<br>[![CI of tenavu-contract](https://github.com/tenavu/tenavu-contract/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tenavu/tenavu-contract/actions/workflows/ci.yml?query=branch%3Amain) |
 | [examples](https://github.com/tenavu/tenavu-examples#readme) | A payments API with the three connectors<br>[![CI of tenavu-examples](https://github.com/tenavu/tenavu-examples/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tenavu/tenavu-examples/actions/workflows/ci.yml?query=branch%3Amain) |
+| [tests](https://github.com/tenavu/tenavu-tests#readme) | Mule applications that test the connectors, alone and together. They run on demand |
 | [skills](https://github.com/tenavu/tenavu-skills#readme) | Claude Code plugins for Mule 4 and APIs<br>[![Version of tenavu-skills](https://img.shields.io/github/v/tag/tenavu/tenavu-skills?label=version&color=0B6E75)](https://github.com/tenavu/tenavu-skills/tags) [![CI of tenavu-skills](https://github.com/tenavu/tenavu-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tenavu/tenavu-skills/actions/workflows/ci.yml?query=branch%3Amain) |
 | [tools](https://github.com/tenavu/tenavu-tools#readme) | Local tools for MuleSoft development, starting with Secure Properties. No release: run them from a clone |
 

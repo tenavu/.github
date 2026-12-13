@@ -2,7 +2,7 @@
 
 Exports of the tenavu marks drawn by [`@brunosouzas/signwright`](https://www.npmjs.com/package/@brunosouzas/signwright)
 **0.26.0** ([ADR 0021, marks in two forms](https://github.com/brunosouzas/signwright/blob/main/docs/adr/0021-marks-in-two-forms.md)): a plug
-with a `t` cut out, or with the sign of one product.
+with a `t` cut out, or with the sign of one product. The favicon is the letter and its moon.
 Nothing here is drawn by hand: change a spec and rebuild.
 
 The marks in `svg/`, `png/` and `specs/` are **not** under Apache-2.0 (the build code is): see [TRADEMARKS.md](../TRADEMARKS.md).
