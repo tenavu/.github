@@ -3,8 +3,7 @@
   <img src="https://raw.githubusercontent.com/tenavu/.github/main/brand/svg/banner-light.svg" alt="tenavu: open-source building blocks for Mule 4" width="100%">
 </picture>
 
-Open-source building blocks for Mule 4: structured logs, errors and audit that follow one
-contract (Apache-2.0), Claude Code plugins for building Mule 4 applications and APIs (MIT), and local developer tools (Apache-2.0).
+Structured logs, errors and audit that follow one contract (Apache-2.0), Claude Code plugins for building Mule 4 applications and APIs (MIT), and local developer tools (Apache-2.0).
 
 Documentation, in English and Portuguese: **[tenavu.com](https://tenavu.com)**
 
