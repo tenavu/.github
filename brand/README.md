@@ -1,7 +1,7 @@
 # tenavu brand assets
 
 Exports of the tenavu marks drawn by [`@brunosouzas/signwright`](https://www.npmjs.com/package/@brunosouzas/signwright)
-**0.26.0** ([ADR 0021, marks in two forms](https://github.com/brunosouzas/signwright/blob/main/docs/adr/0021-marks-in-two-forms.md)): a plug
+**0.28.0** ([ADR 0021, marks in two forms](https://github.com/brunosouzas/signwright/blob/main/docs/adr/0021-marks-in-two-forms.md)): a plug
 with a `t` cut out, or with the sign of one product. The favicon is the letter and its moon.
 Nothing here is drawn by hand: change a spec and rebuild.
 
@@ -13,7 +13,7 @@ The marks in `svg/`, `png/` and `specs/` are **not** under Apache-2.0 (the build
 |---|---|---|
 | [`png/avatar-500.png`](png/avatar-500.png) | 500x500 | GitHub organization avatar |
 | [`png/app-icon-512.png`](png/app-icon-512.png) | 512x512 | Logo of the release GitHub App (no product sign: GitHub crops it to a circle) |
-| `svg/connector-icon-<sign>.svg`: [`log`](svg/connector-icon-log.svg), [`errors`](svg/connector-icon-errors.svg), [`audit`](svg/connector-icon-audit.svg) | vector | Copied to `icon/icon.svg` of `tenavu-logger`, `tenavu-errors` and `tenavu-audit`, for Anypoint Studio and Exchange |
+| `svg/connector-icon-<sign>.svg`: [`log`](svg/connector-icon-log.svg), [`errors`](svg/connector-icon-errors.svg), [`audit`](svg/connector-icon-audit.svg), [`breaker`](svg/connector-icon-breaker.svg) | vector | Copied to `icon/icon.svg` of `tenavu-logger`, `tenavu-errors`, `tenavu-audit` and `tenavu-circuit-breaker`, for Anypoint Studio and Exchange |
 | [`svg/favicon.svg`](svg/favicon.svg), [`png/favicon-32.png`](png/favicon-32.png) | 32x32 | Not used yet: [tenavu.com](https://tenavu.com) draws its own favicon |
 | [`png/apple-touch-icon-180.png`](png/apple-touch-icon-180.png) | 180x180 | `apple-touch-icon.png` of tenavu.com |
 | `png/social-<repository>-1280x640.png` (`social-github` is `tenavu/.github`) | 1280x640 | Social preview of each repository |
