@@ -17,12 +17,12 @@ const cover = join(root, "node_modules/@brunosouzas/signwright/dist/scripts/cove
 // One social preview per repository: add its name here and specs/social-<name>.json.
 const SOCIAL = [
   "github", "site", "tenavu-contract", "tenavu-logger", "tenavu-errors", "tenavu-audit",
-  "tenavu-examples", "tenavu-tests", "tenavu-tools", "tenavu-skills",
+  "tenavu-examples", "tenavu-tests", "tenavu-tools", "tenavu-skills", "tenavu-circuit-breaker",
 ];
 // Each name is svg/<name>.svg, drawn from specs/<name>.json or from the spec and the layout in DRAWINGS.
 const DRAWINGS = { "family-wide": ["family", "wide"], "family-standing": ["family", "standing"] };
 const SVGS = [
-  "avatar", "favicon", "connector-icon-log", "connector-icon-errors", "connector-icon-audit", "og", "banner-light", "banner-dark",
+  "avatar", "favicon", "connector-icon-log", "connector-icon-errors", "connector-icon-audit", "connector-icon-breaker", "og", "banner-light", "banner-dark",
   ...Object.keys(DRAWINGS), ...SOCIAL.map((name) => `social-${name}`),
 ];
 const specOf = (name) => DRAWINGS[name]?.[0] ?? name;
